@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureScan | Docker Vulnerability Scanner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <nav>
+
+        <div class="logo-section">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" alt="logo">
+
+            <h2>SecureScan</h2>
+
+        </div>
+
+        <ul>
+
+    <li><a href="#home">Home</a></li>
+
+    <li><a href="#features">Features</a></li>
+
+    <li><a href="#scanner">Scanner</a></li>
+
+    <li><a href="#reports">Reports</a></li>
+
+</ul>
+
+    </nav>
+
+    <section class="hero" id="home">
+
+        <div class="left-section">
+
+            <h1>
+
+                Docker Vulnerability
+                <span>Scanning Platform</span>
+
+            </h1>
+
+            <p>
+
+                Scan Docker images for security vulnerabilities,
+                CVEs, and package risks using automated
+                DevSecOps workflows.
+
+            </p>
+
+            <div class="features" id="features">
+
+                <div class="feature-card">
+
+                    <h3>Real-Time Scanning</h3>
+
+                    <p>Detect vulnerabilities instantly.</p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>AI Security Analysis</h3>
+
+                    <p>Intelligent risk assessment and recommendations.</p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <h3>Detailed Reports</h3>
+
+                    <p>Analyze vulnerabilities with severity levels.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="right-section">
+
+            <div class="scanner-box" id="scanner">
+
+                <h2>Start Security Scan</h2>
+
+                <form method="POST" class="scan-form">
+
+                    <input
+                    type="text"
+                    name="image"
+                    placeholder="Enter Docker Image (e.g. python:3.9)"
+                    required>
+
+                    <button type="submit">
+
+                        Scan Image
+
+                    </button>
+
+                </form>
+
+                {% if results %}
+
+                <div class="result-box">
+
+                    <h3>Scan Results</h3>
+
+                    <p><strong>Image:</strong> {{ image_name }}</p>
+
+                    {% if results.error %}
+
+                        <p>{{ results.error }}</p>
+
+                    {% else %}
+
+                        <div class="scan-results">
+
+                            <div class="severity critical-box">
+
+                                <h2>{{ results.critical }}</h2>
+
+                                <p>Critical</p>
+
+                            </div>
+
+                            <div class="severity high-box">
+
+                                <h2>{{ results.high }}</h2>
+
+                                <p>High</p>
+
+                            </div>
+
+                            <div class="severity medium-box">
+
+                                <h2>{{ results.medium }}</h2>
+
+                                <p>Medium</p>
+
+                            </div>
+
+                            <div class="severity low-box">
+
+                                <h2>{{ results.low }}</h2>
+
+                                <p>Low</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="ai-section">
+
+                            <h3>Security Score</h3>
+
+                            <div class="score-box">
+
+                                <h1>{{ results.score }}/100</h1>
+
+                                <p>{{ results.risk }}</p>
+
+                            </div>
+
+                            <div class="summary-box">
+
+                                <h3>AI Security Summary</h3>
+
+                                <p>{{ results.summary }}</p>
+
+                            </div>
+
+                            <div class="recommendation-box">
+
+                                <h3>Recommendation</h3>
+
+                                <p>{{ results.recommendation }}</p>
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+<section class="reports-section" id="reports">
+
+    <h1>Previous Scan Reports</h1>
+
+    <div class="report-container">
+
+        <div class="report-card">
+
+            <h2>python:3.9</h2>
+
+            <p>Critical: 179</p>
+
+            <p>High: 826</p>
+
+            <p>Risk: HIGH</p>
+
+        </div>
+
+        <div class="report-card">
+
+            <h2>alpine:latest</h2>
+
+            <p>Critical: 0</p>
+
+            <p>High: 1</p>
+
+            <p>Risk: LOW</p>
+
+        </div>
+
+        <div class="report-card">
+
+            <h2>mongo:latest</h2>
+
+            <p>Critical: 21</p>
+
+            <p>High: 130</p>
+
+            <p>Risk: MEDIUM</p>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="reports-section" id="reports">
+
+    <h1>Previous Scan Reports</h1>
+
+    <div class="report-container">
+
+        <div class="report-card">
+
+            <h2>python:3.9</h2>
+
+            <p>Critical: 179</p>
+
+            <p>High: 826</p>
+
+            <p>Risk: HIGH</p>
+
+        </div>
+        <div class="report-card">
+
+            <h2>alpine:latest</h2>
+
+            <p>Critical: 0</p>
+
+            <p>High: 1</p>
+
+            <p>Risk: LOW</p>
+
+        </div>
+
+        <div class="report-card">
+
+            <h2>mongo:latest</h2>
+
+            <p>Critical: 21</p>
+
+            <p>High: 130</p>
+
+            <p>Risk: MEDIUM</p>
+
+        </div>
+
+    </div>
+
+</section>
+</body>
+
+</html>
