@@ -112,6 +112,19 @@ pip install -r requirements.txt
 ```bash
 python app.py
 ```
+## Project Screenshots
+
+### Home Page
+
+![Home](screenshot/home.png)
+
+### Scan Results
+
+![Scan Results](screenshot/scan-summary.png)
+
+### AI Security Summary
+
+![AI Summary](screenshot/ai-summary.png)
 
 ### Open Browser
 
