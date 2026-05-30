@@ -147,7 +147,6 @@ http://127.0.0.1:5000
 ---
 
 ## Author
-
-Aditi Bhardwaj
+Gaurav Singh Bisht 
 
 Cybersecurity & DevSecOps Enthusiast
